@@ -15,11 +15,12 @@ Raspberry action runner container
 ```
 docker run -d \
 --name github-runner \
+--env-file <path to your env file> \
 --network my_rasp_network \
 --privileged \
 -e GITHUB_URL=https://github.com/{owner}/{repo} \
 -e GITHUB_TOKEN=token \
-github-actions-runner
+richie31\github-actions-runner
 
 ```
 
