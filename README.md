@@ -15,12 +15,14 @@ Raspberry action runner container
 ```
 docker run -d \
 --name github-runner \
---env-file <path to your env file> \
+-v /var/run/docker.sock:/var/run/docker.sock \
+--group-add $(getent group docker | cut -d: -f3) \
+--env-file /home/pi/projects/abstract/.env \
 --network my_rasp_network \
 --privileged \
--e GITHUB_URL=https://github.com/{owner}/{repo} \
--e GITHUB_TOKEN=token \
-richie31\github-actions-runner
+-e GITHUB_URL=https://github.com/richie312/common_infra_python_abstraction_layer \
+-e GITHUB_TOKEN=<token> \
+richie31/github-actions-runner
 
 ```
 
